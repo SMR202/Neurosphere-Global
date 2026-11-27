@@ -68,6 +68,27 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
   );
 }
 
+const doiPattern = /(?:https?:\/\/doi\.org\/|doi:\s?)(10\.\S+?)(?=[.,;)]?(?:\s|$))/i;
+
+function Citation({ text }: { text: string }) {
+  const match = doiPattern.exec(text);
+  if (!match || match.index === undefined) return <>{text}</>;
+  const doi = match[1];
+  return (
+    <>
+      {text.slice(0, match.index)}
+      <a
+        href={`https://doi.org/${doi}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        doi:{doi}
+      </a>
+      {text.slice(match.index + match[0].length)}
+    </>
+  );
+}
+
 export function PeoplePage({ locale }: { locale: Locale }) {
   return (
     <>
@@ -87,15 +108,65 @@ export function PeoplePage({ locale }: { locale: Locale }) {
             </div>
             <div>
               <h2>{person.name}</h2>
+              {person.affiliation ? (
+                <p className="team-affiliation">{person.affiliation}</p>
+              ) : null}
               <p className="team-expertise">{person.expertise}</p>
               <div className="team-biography">
                 <p>{person.bio}</p>
-                {person.biography?.length ? (
+                {person.biography?.length ||
+                person.profile?.length ||
+                person.publications?.length ? (
                   <details>
                     <summary>Read full profile</summary>
-                    {person.biography.map((paragraph) => (
+                    {person.biography?.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
+                    {person.profile?.map((section) => (
+                      <section className="team-profile-section" key={section.heading}>
+                        <h3>{section.heading}</h3>
+                        {section.paragraphs?.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                        {section.items?.length ? (
+                          <ul>
+                            {section.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </section>
+                    ))}
+                    {person.publications?.length ? (
+                      <section className="team-profile-section">
+                        <h3>Selected publications</h3>
+                        <ol className="team-publications">
+                          {person.publications.map((publication) => (
+                            <li key={publication}>
+                              <Citation text={publication} />
+                            </li>
+                          ))}
+                        </ol>
+                        {person.publicationNote ? (
+                          <p>{person.publicationNote}</p>
+                        ) : null}
+                      </section>
+                    ) : null}
+                    {person.links?.length ? (
+                      <p className="team-links">
+                        {person.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label}
+                            <ArrowUpRight aria-hidden="true" size={14} />
+                          </a>
+                        ))}
+                      </p>
+                    ) : null}
                   </details>
                 ) : null}
               </div>

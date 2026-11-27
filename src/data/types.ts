@@ -35,6 +35,15 @@ export type TeamMember = {
   image?: string;
   expertise: string;
   affiliation?: string;
+  profile?: TeamProfileSection[];
+  publications?: string[];
+  publicationNote?: string;
+  links?: { label: string; href: string }[];
+};
+export type TeamProfileSection = {
+  heading: string;
+  paragraphs?: string[];
+  items?: string[];
 };
 export type Dataset = {
   slug: string;

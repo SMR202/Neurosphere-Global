@@ -1240,6 +1240,61 @@ a {
 .team-biography details p {
   margin-top: 18px;
 }
+.team-affiliation {
+  margin-bottom: 6px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.team-profile-section {
+  margin-top: 26px;
+}
+.team-profile-section h3 {
+  font-family: var(--font-reading), sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.team-profile-section p {
+  margin-top: 12px;
+}
+.team-profile-section ul,
+.team-profile-section ol {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-left: 1.2em;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.team-profile-section ul {
+  list-style: disc;
+}
+.team-profile-section ol {
+  list-style: decimal;
+}
+.team-publications {
+  overflow-wrap: anywhere;
+}
+.team-profile-section a,
+.team-links a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.team-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.team-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 650;
+}
 .team-network-copy {
   max-width: 74ch;
 }
