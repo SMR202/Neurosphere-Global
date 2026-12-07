@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { MotionDirector } from "@/components/site/motion";
+import { LogoIntro } from "@/components/site/logo-intro";
 import { copy } from "@/content/client";
 import { siteOrigin } from "@/lib/metadata";
 import type { Locale } from "@/lib/locale";
@@ -68,6 +69,7 @@ export default async function RootLayout({
         </main>
         <Footer locale={locale} />
         <MotionDirector />
+        <LogoIntro />
       </body>
     </html>
   );

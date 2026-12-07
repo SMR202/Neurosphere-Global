@@ -169,16 +169,22 @@ a {
   gap: 24px;
 }
 .brand {
-  gap: 0;
+  gap: 12px;
+}
+.brand-mark {
+  flex: none;
+  width: auto;
+  height: 52px;
 }
 .brand > span {
   font-size: 27px;
+  color: #0b2c6e;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -1px;
 }
 .brand-accent {
-  color: var(--primary);
+  color: #07876b;
 }
 .brand small {
   display: block;
@@ -1637,6 +1643,9 @@ body:has(.interest-form[data-kind="waitlist"]) .site-footer {
 .journey-figure figcaption :focus-visible {
   outline-color: #c5d9ff;
 }
+.site-footer .brand > span {
+  color: white;
+}
 .site-footer .brand-accent {
   color: #b6d0ff;
 }
@@ -2002,6 +2011,12 @@ html[dir="rtl"] .interest-form {
   .header-inner {
     height: 65px;
     min-height: 0;
+  }
+  .brand {
+    gap: 9px;
+  }
+  .brand-mark {
+    height: 42px;
   }
   .brand > span {
     font-size: 24px;
@@ -2666,5 +2681,49 @@ html[dir="rtl"] .interest-form {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Approved animated logo: plays once per browser session on the home page. */
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #fefefe;
+  opacity: 1;
+  transition: opacity 360ms ease;
+}
+.logo-intro[data-leaving="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.logo-intro video {
+  width: min(520px, 82vw);
+  height: auto;
+  display: block;
+}
+.logo-intro button {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #c9d3e0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b2c6e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.logo-intro button:hover {
+  background: #f1f5fb;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro {
+    display: none;
   }
 }
